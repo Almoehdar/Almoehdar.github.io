@@ -1,1 +1,209 @@
-Almoehdar gokil
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login 8‑Bit — Demo</title>
+  <!-- Google Font: Press Start 2P (pixel / 8-bit feel) -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#1b2a4a;
+      --panel:#f3f3f3;
+      --accent:#ffcc00;
+      --danger:#ff4444;
+      --text:#0b1220;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Press Start 2P', monospace;
+      background: radial-gradient(circle at 10% 10%, rgba(255,204,0,0.06), transparent 10%), linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--panel);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Pixel container */
+    .screen{
+      width:420px;
+      max-width:96vw;
+      background:linear-gradient(180deg,#e9f0ff 0%, #d6e2ff 100%);
+      border:6px solid #000;
+      border-radius:8px;
+      padding:20px;
+      box-shadow:12px 12px 0 rgba(0,0,0,0.6);
+      image-rendering:pixelated;
+    }
+
+    h1{
+      margin:0 0 14px 0;
+      font-size:12px;
+      color:var(--text);
+      text-align:center;
+      letter-spacing:1px;
+    }
+
+    .panel{
+      background:#fff;
+      border:4px solid #000;
+      padding:18px;
+      border-radius:6px;
+      box-shadow:6px 6px 0 rgba(0,0,0,0.5);
+    }
+
+    label{display:block;margin-bottom:8px;font-size:9px;color:var(--text)}
+
+    .input{
+      display:block;
+      width:100%;
+      padding:10px 12px;
+      font-size:10px;
+      border:3px solid #000;
+      background: repeating-linear-gradient(45deg,#fff 0 6px,#f7f7f7 6px 12px);
+      outline:none;
+      border-radius:4px;
+      margin-bottom:14px;
+      box-shadow:4px 4px 0 rgba(0,0,0,0.3);
+      image-rendering:pixelated;
+    }
+
+    .row{display:flex;gap:12px;align-items:center}
+
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      font-size:10px;
+      border:4px solid #000;
+      background:linear-gradient(180deg,var(--accent),#e6b800);
+      cursor:pointer;
+      border-radius:4px;
+      text-align:center;
+      box-shadow:6px 6px 0 rgba(0,0,0,0.45);
+      user-select:none;
+    }
+
+    .btn:active{transform:translate(2px,2px); box-shadow:4px 4px 0 rgba(0,0,0,0.45)}
+
+    .btn.secondary{
+      background:linear-gradient(180deg,#cfd8ff,#b6c6ff);
+      color:var(--text);
+    }
+
+    .msg{
+      margin-top:12px;
+      padding:10px;
+      border:3px solid #000;
+      background:#eef7ff;
+      color:var(--text);
+      font-size:10px;
+      border-radius:4px;
+      min-height:24px;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    .msg.error{background:#ffecec;border-color:var(--danger)}
+
+    .credits{margin-top:12px;text-align:center;font-size:9px;color:var(--text)}
+
+    /* pixel checkbox styles */
+    .checkbox{
+      display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:9px;color:var(--text)
+    }
+
+    /* small pixel icon */
+    .logo{
+      width:56px;height:56px;background:#000;border:4px solid #ffcc00;margin:0 auto 12px auto;box-shadow:6px 6px 0 rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;color:#000;font-size:10px;background-image:linear-gradient(45deg,#ffcc00 0%, #ffd84d 100%);}
+
+    @media (max-width:420px){.screen{padding:12px}}
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="logo">8‑BIT</div>
+    <h1>HALAMAN LOGIN — 8‑BIT STYLE</h1>
+
+    <form id="loginForm" class="panel" autocomplete="off">
+      <label for="username">USERNAME</label>
+      <input id="username" class="input" type="text" placeholder="masukkan username" required />
+
+      <label for="password">PASSWORD</label>
+      <input id="password" class="input" type="password" placeholder="masukkan password" required />
+
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;">
+        <div class="checkbox" onclick="togglePassword()" style="user-select:none">
+          <span style="display:inline-block;width:12px;height:12px;border:3px solid #000;background:#fff;line-height:12px;text-align:center;margin-right:6px;">👁</span>
+          <span style="font-size:9px">Tampil kata sandi</span>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn">LOGIN</button>
+          <button type="button" id="guestBtn" class="btn secondary">GUEST</button>
+        </div>
+      </div>
+
+      <div id="message" class="msg" aria-live="polite">&nbsp;</div>
+
+      <div class="credits">(Demo — kredensial ada di sisi klien)</div>
+    </form>
+  </main>
+
+  <script>
+    // KREDENSIAL (hanya demo - tidak aman untuk produksi)
+    const VALID_USERNAME = 'hisyam';
+    const VALID_PASSWORD = 'hisyam123';
+
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('message');
+    const guestBtn = document.getElementById('guestBtn');
+
+    function showMessage(text, isError){
+      msg.textContent = text;
+      msg.classList.toggle('error', !!isError);
+    }
+
+    function togglePassword(){
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    }
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+
+      // Periksa kredensial (client-side)
+      if(u === VALID_USERNAME && p === VALID_PASSWORD){
+        showMessage('Login berhasil! Mengarahkan...');
+        // Efek 8-bit "fade" lalu redirect (demo)
+        setTimeout(()=>{
+          // Untuk demo kita hanya tampilkan konten berhasil
+          document.body.innerHTML = `\n            <main class="screen">\n              <div class=\"logo\">:-)</div>\n              <h1 style=\"color:var(--text);text-align:center\">SELAMAT DATANG, ${u.toUpperCase()}!</h1>\n              <p style=\"text-align:center;font-size:11px;color:var(--text)\">(Ini hanya demo — halaman aman memerlukan server)</p>\n            </main>`;
+        },700);
+      } else {
+        showMessage('Username atau password salah.', true);
+      }
+    });
+
+    guestBtn.addEventListener('click', ()=>{
+      document.getElementById('username').value = 'guest';
+      document.getElementById('password').value = 'guest';
+      showMessage('Terisi: guest / guest (mode tamu)');
+    });
+
+    // small accessibility: remove message after timeout
+    let clearTimer = null;
+    const obs = new MutationObserver(()=>{
+      if(clearTimer) clearTimeout(clearTimer);
+      clearTimer = setTimeout(()=>{ msg.textContent='\u00A0'; msg.classList.remove('error'); }, 4000);
+    });
+    obs.observe(msg, {childList:true});
+  </script>
+</body>
+</html>
