@@ -3,13 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Login 8‑Bit — Demo</title>
-  <!-- Google Font: Press Start 2P (pixel / 8-bit feel) -->
+  <title>Login 8‑Bit — Demo (Space)</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg1:#0b1220;
-      --bg2:#1b2a4a;
       --panel:#f3f3f3;
       --accent:#ffcc00;
       --danger:#ff4444;
@@ -20,190 +17,158 @@
     body{
       margin:0;
       font-family:'Press Start 2P', monospace;
-      background: radial-gradient(circle at 10% 10%, rgba(255,204,0,0.06), transparent 10%), linear-gradient(180deg,var(--bg1),var(--bg2));
+      background: radial-gradient(ellipse at bottom, #02021a 0%, #000814 40%, #000000 100%);
       color:var(--panel);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
       display:flex;
       align-items:center;
       justify-content:center;
       padding:24px;
+      overflow:hidden;
     }
 
-    /* Pixel container */
+    canvas#spaceCanvas{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      image-rendering:pixelated;
+    }
+
     .screen{
-      width:420px;
-      max-width:96vw;
-      background:linear-gradient(180deg,#e9f0ff 0%, #d6e2ff 100%);
+      position:relative;
+      z-index:5;
+      width:460px;
+      max-width:92vw;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
       border:6px solid #000;
       border-radius:8px;
-      padding:20px;
-      box-shadow:12px 12px 0 rgba(0,0,0,0.6);
-      image-rendering:pixelated;
-    }
-
-    h1{
-      margin:0 0 14px 0;
-      font-size:12px;
-      color:var(--text);
-      text-align:center;
-      letter-spacing:1px;
-    }
-
-    .panel{
-      background:#fff;
-      border:4px solid #000;
       padding:18px;
-      border-radius:6px;
-      box-shadow:6px 6px 0 rgba(0,0,0,0.5);
+      box-shadow:12px 12px 0 rgba(0,0,0,0.6);
+      backdrop-filter: blur(2px);
     }
 
+    h1{margin:0 0 12px 0;font-size:12px;color:var(--panel);text-align:center;letter-spacing:1px}
+
+    .panel{background:rgba(255,255,255,0.95);border:4px solid #000;padding:16px;border-radius:6px;box-shadow:6px 6px 0 rgba(0,0,0,0.5)}
     label{display:block;margin-bottom:8px;font-size:9px;color:var(--text)}
 
-    .input{
-      display:block;
-      width:100%;
-      padding:10px 12px;
-      font-size:10px;
-      border:3px solid #000;
-      background: repeating-linear-gradient(45deg,#fff 0 6px,#f7f7f7 6px 12px);
-      outline:none;
-      border-radius:4px;
-      margin-bottom:14px;
-      box-shadow:4px 4px 0 rgba(0,0,0,0.3);
-      image-rendering:pixelated;
-    }
+    .input{display:block;width:100%;padding:10px 12px;font-size:10px;border:3px solid #000;background:repeating-linear-gradient(45deg,#fff 0 6px,#f7f7f7 6px 12px);outline:none;border-radius:4px;margin-bottom:14px;box-shadow:4px 4px 0 rgba(0,0,0,0.3);image-rendering:pixelated}
 
-    .row{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-block;padding:12px 18px;font-size:10px;border:4px solid #000;background:linear-gradient(180deg,var(--accent),#e6b800);cursor:pointer;border-radius:4px;text-align:center;box-shadow:6px 6px 0 rgba(0,0,0,0.45);user-select:none}
+    .btn:active{transform:translate(2px,2px);box-shadow:4px 4px 0 rgba(0,0,0,0.45)}
 
-    .btn{
-      display:inline-block;
-      padding:12px 18px;
-      font-size:10px;
-      border:4px solid #000;
-      background:linear-gradient(180deg,var(--accent),#e6b800);
-      cursor:pointer;
-      border-radius:4px;
-      text-align:center;
-      box-shadow:6px 6px 0 rgba(0,0,0,0.45);
-      user-select:none;
-    }
-
-    .btn:active{transform:translate(2px,2px); box-shadow:4px 4px 0 rgba(0,0,0,0.45)}
-
-    .btn.secondary{
-      background:linear-gradient(180deg,#cfd8ff,#b6c6ff);
-      color:var(--text);
-    }
-
-    .msg{
-      margin-top:12px;
-      padding:10px;
-      border:3px solid #000;
-      background:#eef7ff;
-      color:var(--text);
-      font-size:10px;
-      border-radius:4px;
-      min-height:24px;
-      display:flex;align-items:center;justify-content:center;
-    }
-
+    .msg{margin-top:12px;padding:10px;border:3px solid #000;background:#eef7ff;color:var(--text);font-size:10px;border-radius:4px;min-height:24px;display:flex;align-items:center;justify-content:center}
     .msg.error{background:#ffecec;border-color:var(--danger)}
+    .credits{margin-top:12px;text-align:center;font-size:9px;color:var(--panel)}
 
-    .credits{margin-top:12px;text-align:center;font-size:9px;color:var(--text)}
+    .logo{width:56px;height:56px;background:#000;border:4px solid #ffcc00;margin:0 auto 12px auto;box-shadow:6px 6px 0 rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;color:#000;font-size:10px;background-image:linear-gradient(45deg,#ffcc00 0%, #ffd84d 100%);}
 
-    /* pixel checkbox styles */
-    .checkbox{
-      display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:9px;color:var(--text)
+    .starfield{
+      position:fixed;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle at 20% 30%, rgba(255,255,255,0.9) 0 1px, transparent 2px), radial-gradient(circle at 70% 60%, rgba(255,255,255,0.8) 0 1px, transparent 2px), radial-gradient(circle at 50% 10%, rgba(255,255,255,0.7) 0 1px, transparent 2px);
+      background-size: 1000px 1000px, 800px 800px, 1200px 1200px;
+      animation: twinkle 6s infinite linear;
+      opacity:0.9;
     }
 
-    /* small pixel icon */
-    .logo{
-      width:56px;height:56px;background:#000;border:4px solid #ffcc00;margin:0 auto 12px auto;box-shadow:6px 6px 0 rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;color:#000;font-size:10px;background-image:linear-gradient(45deg,#ffcc00 0%, #ffd84d 100%);}
+    @keyframes twinkle{0%,100%{opacity:0.9}50%{opacity:0.6}}
 
-    @media (max-width:420px){.screen{padding:12px}}
   </style>
 </head>
 <body>
+  <div class="starfield"></div>
+  <canvas id="spaceCanvas"></canvas>
+
   <main class="screen">
     <div class="logo">8‑BIT</div>
-    <h1>HALAMAN LOGIN — 8‑BIT STYLE</h1>
-
-    <form id="loginForm" class="panel" autocomplete="off">
-      <label for="username">USERNAME</label>
-      <input id="username" class="input" type="text" placeholder="masukkan username" required />
-
-      <label for="password">PASSWORD</label>
-      <input id="password" class="input" type="password" placeholder="masukkan password" required />
-
-      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;">
-        <div class="checkbox" onclick="togglePassword()" style="user-select:none">
-          <span style="display:inline-block;width:12px;height:12px;border:3px solid #000;background:#fff;line-height:12px;text-align:center;margin-right:6px;">👁</span>
-          <span style="font-size:9px">Tampil kata sandi</span>
-        </div>
-
-        <div style="display:flex;gap:8px;">
-          <button type="submit" class="btn">LOGIN</button>
-          <button type="button" id="guestBtn" class="btn secondary">GUEST</button>
-        </div>
-      </div>
-
-      <div id="message" class="msg" aria-live="polite">&nbsp;</div>
-
-      <div class="credits">(Demo — kredensial ada di sisi klien)</div>
+    <h1>HALAMAN LOGIN — 8‑BIT DI ANTARA BINTANG</h1>
+    <form id="loginForm" class="panel">
+      <label>USERNAME</label>
+      <input id="username" class="input" type="text" placeholder="masukkan username" />
+      <label>PASSWORD</label>
+      <input id="password" class="input" type="password" placeholder="masukkan password" />
+      <button type="submit" class="btn">LOGIN</button>
+      <div id="message" class="msg">&nbsp;</div>
     </form>
   </main>
 
   <script>
-    // KREDENSIAL (hanya demo - tidak aman untuk produksi)
     const VALID_USERNAME = 'hisyam';
     const VALID_PASSWORD = 'hisyam123';
-
     const form = document.getElementById('loginForm');
     const msg = document.getElementById('message');
-    const guestBtn = document.getElementById('guestBtn');
 
-    function showMessage(text, isError){
-      msg.textContent = text;
-      msg.classList.toggle('error', !!isError);
-    }
-
-    function togglePassword(){
-      const pw = document.getElementById('password');
-      pw.type = pw.type === 'password' ? 'text' : 'password';
-    }
-
-    form.addEventListener('submit', function(ev){
-      ev.preventDefault();
+    form.addEventListener('submit', e => {
+      e.preventDefault();
       const u = document.getElementById('username').value.trim();
-      const p = document.getElementById('password').value;
-
-      // Periksa kredensial (client-side)
-      if(u === VALID_USERNAME && p === VALID_PASSWORD){
-        showMessage('Login berhasil! Mengarahkan...');
-        // Efek 8-bit "fade" lalu redirect (demo)
-        setTimeout(()=>{
-          // Untuk demo kita hanya tampilkan konten berhasil
-          document.body.innerHTML = `\n            <main class="screen">\n              <div class=\"logo\">:-)</div>\n              <h1 style=\"color:var(--text);text-align:center\">SELAMAT DATANG, ${u.toUpperCase()}!</h1>\n              <p style=\"text-align:center;font-size:11px;color:var(--text)\">(Ini hanya demo — halaman aman memerlukan server)</p>\n            </main>`;
-        },700);
+      const p = document.getElementById('password').value.trim();
+      if (u === VALID_USERNAME && p === VALID_PASSWORD) {
+        msg.textContent = 'Login berhasil!';
+        msg.classList.remove('error');
       } else {
-        showMessage('Username atau password salah.', true);
+        msg.textContent = 'Username atau password salah!';
+        msg.classList.add('error');
       }
     });
 
-    guestBtn.addEventListener('click', ()=>{
-      document.getElementById('username').value = 'guest';
-      document.getElementById('password').value = 'guest';
-      showMessage('Terisi: guest / guest (mode tamu)');
-    });
+    const canvas = document.getElementById('spaceCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth;
+    let H = canvas.height = innerHeight;
 
-    // small accessibility: remove message after timeout
-    let clearTimer = null;
-    const obs = new MutationObserver(()=>{
-      if(clearTimer) clearTimeout(clearTimer);
-      clearTimer = setTimeout(()=>{ msg.textContent='\u00A0'; msg.classList.remove('error'); }, 4000);
-    });
-    obs.observe(msg, {childList:true});
+    window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+    const shootingStars = [];
+
+    function spawnShootingStar(){
+      const startX = Math.random() * W * 0.9;
+      const startY = Math.random() * H * 0.25;
+      const length = 120 + Math.random()*220;
+      const speed = 6 + Math.random()*2; // dikurangi kecepatan
+      const angle = (Math.PI/4) + (Math.random()*Math.PI/8) - Math.PI/16;
+      shootingStars.push({x:startX,y:startY,len:length,speed:speed,angle:angle,life:0,ttl: 60 + Math.random()*60});
+      if(shootingStars.length>30) shootingStars.shift();
+    }
+
+    let spawnInterval = 160;
+    let lastSpawn = performance.now();
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=0;i<6;i++){
+        const sx = Math.random()*W;
+        const sy = Math.random()*H;
+        ctx.fillStyle = 'rgba(255,255,255,'+(0.05+Math.random()*0.6)+')';
+        ctx.fillRect(Math.floor(sx),Math.floor(sy),Math.random()>0.75?2:1, Math.random()>0.75?2:1);
+      }
+      const now = performance.now();
+      if(now - lastSpawn > spawnInterval){ spawnShootingStar(); lastSpawn = now; }
+
+      for(let i=0;i<shootingStars.length;i++){
+        const s = shootingStars[i];
+        s.life += 1;
+        s.x += Math.cos(s.angle) * s.speed;
+        s.y += Math.sin(s.angle) * s.speed;
+        const tx = s.x - Math.cos(s.angle)*s.len;
+        const ty = s.y - Math.sin(s.angle)*s.len;
+        const grad = ctx.createLinearGradient(s.x,s.y,tx,ty);
+        grad.addColorStop(0,'rgba(255,255,255,1)');
+        grad.addColorStop(0.6,'rgba(255,210,120,0.7)');
+        grad.addColorStop(1,'rgba(255,210,120,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2 + Math.random()*2;
+        ctx.beginPath();
+        ctx.moveTo(s.x,s.y);
+        ctx.lineTo(tx,ty);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,2.2 + Math.random()*1.8,0,Math.PI*2);
+        ctx.fill();
+        if(s.life > s.ttl || s.x>W+100 || s.y>H+100) { shootingStars.splice(i,1); i--; }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    draw();
   </script>
 </body>
 </html>
